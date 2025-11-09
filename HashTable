@@ -1,0 +1,79 @@
+class HashTable:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+        self.deleted = "<DELETED>"  # sentinel for deleted slots
+
+    def hash_function(self, key):
+        # Division method
+        return key % self.size
+
+    def insert(self, key):
+        index = self.hash_function(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None or self.table[probe_index] == self.deleted:
+                self.table[probe_index] = key
+                print(f"Inserted {key} at index {probe_index}")
+                return
+            elif self.table[probe_index] == key:
+                print(f"Key {key} already exists at index {probe_index}, no insertion needed.")
+                return
+        print("Hash table is full, cannot insert key.")
+
+    def search(self, key):
+        index = self.hash_function(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None:
+                return False
+            if self.table[probe_index] == key:
+                return True
+        return False
+
+    def delete(self, key):
+        index = self.hash_function(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None:
+                print(f"Key {key} not found")
+                return
+            if self.table[probe_index] == key:
+                self.table[probe_index] = self.deleted
+                print(f"Key {key} deleted from index {probe_index}")
+                return
+        print(f"Key {key} not found")
+
+    def display(self):
+        for i, val in enumerate(self.table):
+            print(f"Index {i}: {val}")
+
+# Example usage:
+if __name__ == "__main__":
+    size = int(input("Enter hash table size: "))
+    ht = HashTable(size)
+    while True:
+        print("\nMenu:")
+        print("1. Insert key")
+        print("2. Search key")
+        print("3. Delete key")
+        print("4. Display table")
+        print("5. Exit")
+        choice = int(input("Enter choice: "))
+
+        if choice == 1:
+            key = int(input("Enter key to insert: "))
+            ht.insert(key)
+        elif choice == 2:
+            key = int(input("Enter key to search: "))
+            found = ht.search(key)
+            print(f"Key {key} found!" if found else f"Key {key} not found.")
+        elif choice == 3:
+            key = int(input("Enter key to delete: "))
+            ht.delete(key)
+        elif choice == 4:
+            ht.display()
+        elif choice == 5:
+            break
+        else:
+            print("Invalid choice. Try again.")
